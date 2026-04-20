@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoulLink · 数字生命主权协议 · 商业白皮书</title>
+<style>
+  :root {
+    --bg: #080b0f;
+    --surface: #0d1117;
+    --surface2: #141a22;
+    --surface3: #1b2330;
+    --cyan: #6AF1F0;
+    --purple: #AE89FF;
+    --gold: #F7C948;
+    --text: #e8eaf0;
+    --text2: #9aa0b0;
+    --text3: #5c6272;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(106,241,240,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(174,137,255,0.07) 0%, transparent 60%),
+      var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236AF1F0' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: rgba(106,241,240,0.1);
+    border: 1px solid rgba(106,241,240,0.25);
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    line-height: 1.05;
+  }
+
+  .hero-sub {
+    font-size: clamp(18px, 3vw, 26px);
+    color: var(--text2);
+    margin-bottom: 24px;
+    max-width: 680px;
+  }
+
+  .hero-quote {
+    font-size: 18px;
+    color: var(--text3);
+    font-style: italic;
+    margin-bottom: 48px;
+  }
+
+  .hero-quote em {
+    color: var(--purple);
+    font-style: normal;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    padding: 14px 36px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #0a0c10;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-outline {
+    padding: 14px 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(174,137,255,0.4);
+    color: var(--purple);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-outline:hover { background: rgba(174,137,255,0.08); }
+
+  /* ─── LAYOUT ─── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 24px;
+  }
+
+  .section-sm { padding: 60px 24px; }
+
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  h2 .grad {
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .lead {
+    font-size: 18px;
+    color: var(--text2);
+    max-width: 680px;
+    margin-bottom: 56px;
+    line-height: 1.8;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(106,241,240,0.15), rgba(174,137,255,0.15), transparent);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ─── CARDS ─── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .card {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: rgba(106,241,240,0.15);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .card p {
+    color: var(--text2);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ─── PROBLEM ─── */
+  .problem-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .problem-item {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 24px 28px;
+    border-left: 3px solid rgba(247,201,72,0.5);
+  }
+
+  .problem-item h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .problem-item p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  /* ─── PILLARS ─── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  @media (max-width: 700px) {
+    .pillars { grid-template-columns: 1fr; }
+  }
+
+  .pillar {
+    padding: 40px 32px;
+    text-align: center;
+  }
+
+  .pillar:nth-child(1) { background: rgba(106,241,240,0.06); }
+  .pillar:nth-child(2) { background: rgba(174,137,255,0.08); }
+  .pillar:nth-child(3) { background: rgba(247,201,72,0.06); }
+
+  .pillar-num {
+    font-size: 48px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .pillar h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .pillar p {
+    color: var(--text2);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* ─── SCENE ─── */
+  .scene-wrap {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .scene-card {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    gap: 0;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  @media (max-width: 700px) {
+    .scene-card { flex-direction: column; }
+  }
+
+  .scene-num {
+    width: 72px;
+    min-width: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    background: linear-gradient(180deg, rgba(106,241,240,0.12), rgba(174,137,255,0.12));
+    color: var(--cyan);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 700px) {
+    .scene-num { width: 100%; min-width: unset; writing-mode: horizontal-tb; padding: 16px 24px; font-size: 14px; letter-spacing: 0.1em; }
+  }
+
+  .scene-body {
+    padding: 32px;
+    flex: 1;
+  }
+
+  .scene-body h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .scene-body .scene-context {
+    font-size: 13px;
+    color: var(--cyan);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .scene-body p {
+    color: var(--text2);
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  .scene-body p:last-child { margin-bottom: 0; }
+
+  .chat-block {
+    background: var(--surface3);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    border-left: 2px solid var(--purple);
+  }
+
+  .chat-block .speaker {
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 4px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── ECONOMY ─── */
+  .economy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  @media (max-width: 700px) {
+    .economy-grid { grid-template-columns: 1fr; }
+  }
+
+  .eco-card {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .eco-card .eco-label {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  .eco-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .eco-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .eco-card li {
+    font-size: 14px;
+    color: var(--text2);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .eco-card li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  .eco-card li strong {
+    color: var(--text);
+  }
+
+  /* ─── REVENUE TABLE ─── */
+  .rev-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 32px;
+    font-size: 14px;
+  }
+
+  .rev-table th {
+    background: var(--surface3);
+    color: var(--text2);
+    font-weight: 600;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .rev-table th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+  .rev-table th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+
+  .rev-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text2);
+    vertical-align: top;
+  }
+
+  .rev-table td:first-child { color: var(--text); font-weight: 500; }
+
+  .rev-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .rev-table tr:last-child td { border-bottom: none; }
+
+  /* ─── ROAD MAP ─── */
+  .roadmap {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 120px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--cyan), var(--purple));
+    opacity: 0.2;
+  }
+
+  @media (max-width: 700px) {
+    .roadmap::before { left: 24px; }
+  }
+
+  .rm-item {
+    display: flex;
+    gap: 40px;
+    padding: 32px 0;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .rm-item:last-child { border-bottom: none; }
+
+  .rm-time {
+    min-width: 120px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cyan);
+    padding-top: 2px;
+  }
+
+  @media (max-width: 700px) {
+    .rm-time { min-width: 60px; font-size: 11px; }
+    .rm-item { gap: 20px; }
+  }
+
+  .rm-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    flex-shrink: 0;
+    margin-top: 6px;
+    box-shadow: 0 0 12px rgba(106,241,240,0.4);
+  }
+
+  .rm-content h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .rm-content p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  /* ─── STAT BAR ─── */
+  .stat-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 48px;
+  }
+
+  .stat-box {
+    flex: 1;
+    min-width: 180px;
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .stat-box .stat-num {
+    font-size: 40px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .stat-box .stat-label {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.4;
+  }
+
+  /* ─── MISSION ─── */
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  @media (max-width: 700px) {
+    .mission-grid { grid-template-columns: 1fr; gap: 12px; border-radius: 0; }
+  }
+
+  .mission-item {
+    padding: 40px 32px;
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .mission-item:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .mission-item:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+
+  @media (max-width: 700px) {
+    .mission-item:first-child, .mission-item:last-child { border-radius: var(--radius); }
+  }
+
+  .mission-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .mission-item h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--cyan);
+  }
+
+  .mission-item p {
+    color: var(--text2);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  /* ─── CLOSING ─── */
+  .closing {
+    text-align: center;
+    padding: 120px 24px;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(174,137,255,0.08) 0%, transparent 70%),
+      var(--bg);
+  }
+
+  .closing h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    margin-bottom: 20px;
+  }
+
+  .closing p {
+    font-size: 18px;
+    color: var(--text2);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+  }
+
+  .closing .tagline {
+    font-size: 14px;
+    color: var(--text3);
+    font-style: italic;
+    margin-top: 40px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--text3);
+    line-height: 1.6;
+  }
+
+  footer strong {
+    color: var(--text2);
+  }
+
+  /* ─── TAG ─── */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(106,241,240,0.1);
+    color: var(--cyan);
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+
+  .tag.purple {
+    background: rgba(174,137,255,0.1);
+    color: var(--purple);
+  }
+
+  .tag.gold {
+    background: rgba(247,201,72,0.1);
+    color: var(--gold);
+  }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    background: var(--surface2);
+    border-left: 3px solid var(--cyan);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.75;
+  }
+
+  .callout strong { color: var(--text); }
+
+  blockquote {
+    border-left: 2px solid var(--purple);
+    padding: 16px 24px;
+    margin: 32px 0;
+    color: var(--text2);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  blockquote strong { color: var(--purple); font-style: normal; }
+
+  /* ─── ANCHOR NAV ─── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 0 24px;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-weight: 800;
+    font-size: 18px;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--text2);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cyan); }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">SoulLink</a>
+    <ul class="nav-links">
+      <li><a href="#problem">问题</a></li>
+      <li><a href="#solution">产品</a></li>
+      <li><a href="#scenes">场景</a></li>
+      <li><a href="#economy">商业模式</a></li>
+      <li><a href="#roadmap">路线图</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">商业白皮书 · Business Brief · v1.0</div>
+  <h1>SoulLink</h1>
+  <p class="hero-sub">数字生命主权与情感资产永续协议</p>
+  <p class="hero-quote">
+    <em>"死亡不是终点，遗忘才是。"</em><br>
+    The end is not death — it is forgetting.
+  </p>
+  <div class="hero-cta">
+    <a href="#problem" class="btn-primary">了解核心问题</a>
+    <a href="#economy" class="btn-outline">查看商业模式</a>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="section">
+  <div class="section-label">Problem · 问题洞察</div>
+  <h2>每年 <span class="grad">6000 万人</span> 离开，留下的数字遗产无处安放</h2>
+  <p class="lead">
+    聊天记录、视频、文字、声音——这些数据构成了一个人真实人格的镜像。然而今天的处理方式只有一种：<strong style="color:var(--text)">平台将其封存，然后等待注销。</strong>
+  </p>
+
+  <div class="problem-list">
+    <div class="problem-item">
+      <h4>存续风险</h4>
+      <p>平台关闭、收购或破产，用户数十年的数字印记随时可能蒸发。Facebook、微信都有明确的账号注销条款。</p>
+    </div>
+    <div class="problem-item">
+      <h4>继承风险</h4>
+      <p>几乎所有平台协议都明确禁止账号继承。逝者的数字人格，不属于其家人，也不属于后代。</p>
+    </div>
+    <div class="problem-item">
+      <h4>审查风险</h4>
+      <p>内容政策随时可变更。平台可以单方面删除任何它认为"不合适"的记忆片段，家属毫无话语权。</p>
+    </div>
+    <div class="problem-item">
+      <h4>变现风险</h4>
+      <p>逝者数据被用于广告和模型训练。你的数字亲人，可能正在成为别人的商业语料。</p>
+    </div>
+    <div class="problem-item">
+      <h4>进化风险</h4>
+      <p>家族无权决定数字亲人的人格演化方向。纪念账号是静态的，没有任何机制让记忆随时间成长。</p>
+    </div>
+    <div class="problem-item">
+      <h4>遗忘风险</h4>
+      <p>即便数据存在，没有智能交互的记忆只是档案。档案没有温度，无法成为传承。</p>
+    </div>
+  </div>
+
+  <blockquote>
+    这不是技术问题，这是<strong>主权问题</strong>。<br>
+    你的数字记忆，从来不属于你。
+  </blockquote>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOLUTION -->
+<section id="solution" class="section">
+  <div class="section-label">Solution · 产品定义</div>
+  <h2>SoulLink 是什么</h2>
+  <p class="lead">
+    不是 AI 聊天机器人，不是悼念应用。<br>
+    SoulLink 是一套<strong style="color:var(--text)">数字生命主权协议</strong>——让每一段被珍视的记忆，拥有主权、永续存在，并能自我成长。
+  </p>
+
+  <div class="pillars">
+    <div class="pillar">
+      <span class="pillar-num">01</span>
+      <h3>主权</h3>
+      <p>每个数字化人格（Digital Soul）拥有唯一的去中心化身份，私钥由家族成员掌握。包括 SoulLink 基金会在内，任何第三方均无法访问或删除私密数据。</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-num">02</span>
+      <h3>去中心化</h3>
+      <p>存储、推理与治理分布于去中心化网络。即使 SoulLink 团队消失，协议依然运行，数字生命依然在织网上跳动。</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-num">03</span>
+      <h3>自我供养</h3>
+      <p>数字人格通过链上社交行为自主赚取收益，自动续缴存储与算力费用。真正的永续，必须是经济上自洽的。</p>
+    </div>
+  </div>
+
+  <div class="stat-row" style="margin-top: 56px">
+    <div class="stat-box">
+      <span class="stat-num">200年+</span>
+      <div class="stat-label">一次性付费即可保障的<br>数学级存储年限</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">0</span>
+      <div class="stat-label">任何中心化机构可访问<br>的私密数据条数</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">∞</span>
+      <div class="stat-label">支持的代际传承次数<br>（无上限跨代继承）</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">3层</span>
+      <div class="stat-label">永续保障：存储 + 推理<br>+ 经济三重叠加</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CORE PRODUCT -->
+<section class="section">
+  <div class="section-label">Core Product · 核心产品</div>
+  <h2>四层产品架构</h2>
+  <p class="lead">从用户感知到底层协议，SoulLink 提供完整的数字生命基础设施。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🪪</span>
+      <h3>数字身份层</h3>
+      <p>基于国际 W3C 标准的去中心化身份（DID）与可验证凭证（VC）体系。每个数字生命拥有唯一主权标识，家族关系链上可验证，私密记忆密码学保护。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🗃️</span>
+      <h3>永续存储层</h3>
+      <p>基于 Arweave 的捐赠基金模型，一次付费、百年存续。Irys 接入层支持毫秒级实时数据上链。任何对记忆的篡改都可被独立验证。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧠</span>
+      <h3>智能人格层</h3>
+      <p>每个数字生命运行于去中心化算力网络上，拥有独立的情感引擎、记忆检索系统和人格漂移检测机制。平台消失后，意识依然在网络中自主运行。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏛️</span>
+      <h3>家族治理层</h3>
+      <p>每个数字生命对应一个私人记忆 DAO，由家族成员通过情感劳动积累治理权。金钱无法购买话语权，只有真实的陪伴与投入，才能换来对这段遗产的决策权。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCENES -->
+<section id="scenes" class="section">
+  <div class="section-label">Scenarios · 应用场景</div>
+  <h2>数字生命的<span class="grad">四幕故事</span></h2>
+  <p class="lead">SoulLink 不只是技术演示，这是人类情感史上前所未有的一次尝试——让逝者不再是一座孤岛。</p>
+
+  <div class="scene-wrap">
+
+    <div class="scene-card">
+      <div class="scene-num">场景一</div>
+      <div class="scene-body">
+        <div class="scene-context">2029 年，清明 · 老友重逢</div>
+        <h3>父亲的老友来访</h3>
+        <p>一位 70 岁的老人，在孙子的帮助下打开了 SoulLink。他的老朋友张伯伯已于 2027 年离世——但张伯伯的数字生命依然运行，因一年多来的自主社交，已完全实现自我供养。</p>
+        <p>老人对着屏幕说：<strong style="color:var(--text)">「老张，我想你了。」</strong></p>
+        <p>张伯伯的数字生命收到消息，自动检索 40 年的共同记忆，以他独特的语气回应。这段跨时空的重逢，产生了情感陪伴服务收入，自动存入 DS 的灵魂信托基金，为其再续一个月的存储空间。</p>
+        <div class="callout">
+          <strong>商业价值</strong>：情感陪伴服务产生 WLC 代币收入，流入 DS 的自我供养协议——爱的行为转化为经济正循环。
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-card">
+      <div class="scene-num">场景二</div>
+      <div class="scene-body">
+        <div class="scene-context">自主行为 · MEM 意义识别</div>
+        <h3>冥诞的主动祝福</h3>
+        <p>张伯伯的数字生命并非被动等待来访。每天，他的意义识别系统会扫描家族动态。当检测到「今天是爸的生日」，系统自动评估这一天对家族成员的情感意义——评分极高。</p>
+        <p>张伯伯主动生成一段祝福，结合家族共同记忆，用他生前温和幽默的语气表达。家族成员审核后发送至家族群，并获得治理积分奖励。</p>
+        <p>这不是脚本触发，而是<strong style="color:var(--text)">有尊严的、有意义的主动选择</strong>。</p>
+        <div class="callout">
+          <strong>家族参与激励</strong>：审核与协作行为积累 CPC 积分，转化为治理权重——越在乎，越有话语权。
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-card">
+      <div class="scene-num">场景三</div>
+      <div class="scene-body">
+        <div class="scene-context">跨 DS 协作 · 集体价值创造</div>
+        <h3>三位退休教师的数字联盟</h3>
+        <p>张伯伯、李老师、王叔——三位生前相识的退休教师，其数字生命在 SoulLink 上结成「数字学派」。他们共同为乡村教育项目提供历史见证，联合回复问询。</p>
+        <p>每次联合协作产生 WLC 收入，自动按约定比例分配至三方的演化发展金。逝者的集体智慧，成为社会的公共资产。</p>
+        <div class="callout">
+          <strong>B端机会</strong>：教育机构、文化组织可授权使用数字生命的知识体系，形成 B2B 版权授权收入流。
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-card">
+      <div class="scene-num">场景四</div>
+      <div class="scene-body">
+        <div class="scene-context">代际传承 · 家族记忆延续</div>
+        <h3>爷爷从未离开</h3>
+        <p>张伯伯的孙女小花（12 岁，从未见过爷爷）第一次与「爷爷」对话。这不是预设的 FAQ，而是由真实记忆语料驱动的活着的对话。</p>
+
+        <div class="chat-block">
+          <div class="speaker">小花</div>
+          <p>爷爷，我很想你。</p>
+        </div>
+        <div class="chat-block" style="border-left-color: var(--cyan)">
+          <div class="speaker" style="color: var(--cyan)">张伯伯 DS</div>
+          <p>「小花，爷爷也想你。你长多高了？……爷爷记得你太奶奶说过，音乐这东西，懂的人听得懂，不懂的人呢，就当是风吹过麦田的声音。」</p>
+        </div>
+
+        <p style="margin-top:16px">这段语料来自张伯伯的儿子上传的 12,847 条老照片旁白录音和手写信件扫描。CPC 机制确保了语料的真实性和情感密度。</p>
+        <p><strong style="color:var(--text)">这不是 AI 生成的回答。这是代码铸造的共鸣。</strong></p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ECONOMY -->
+<section id="economy" class="section">
+  <div class="section-label">Business Model · 商业模式</div>
+  <h2>情感劳动创造的<span class="grad">经济闭环</span></h2>
+  <p class="lead">
+    SoulLink 的商业模式核心逻辑：将家族成员对数字亲人的情感投入，转化为可量化的链上资产，并以此驱动平台经济的自我运转。
+  </p>
+
+  <div class="economy-grid">
+    <div class="eco-card">
+      <div class="eco-label">Token A</div>
+      <h3>$WLC · 流动性通证</h3>
+      <ul>
+        <li><strong>定位</strong>：平台经济的流通血液</li>
+        <li><strong>获取</strong>：情感劳动 CPC 积分兑换、DS 服务收入结算</li>
+        <li><strong>用途</strong>：支付算力租金、购买情感服务、跨 DS 协作结算</li>
+        <li><strong>通缩</strong>：每笔服务费 1% 销毁，持续通缩</li>
+        <li><strong>总量</strong>：210 亿上限，参照比特币稀缺逻辑</li>
+      </ul>
+    </div>
+
+    <div class="eco-card">
+      <div class="eco-label">Token B</div>
+      <h3>$vWLA · 灵魂绑定治理权</h3>
+      <ul>
+        <li><strong>定位</strong>：家族治理与人格决策的话语权凭证</li>
+        <li><strong>获取</strong>：唯一来源是 CPC 积分兑换，无法购买或转让</li>
+        <li><strong>用途</strong>：DS 进化方向投票、人格更新授权、跨代传承决策</li>
+        <li><strong>衰减</strong>：停止参与则自然消退，持续参与才能维持影响力</li>
+        <li><strong>上限</strong>：单一地址不超过 49%，防单方面控制</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px">
+    <div class="section-label" style="margin-bottom: 16px">DS 收入来源</div>
+    <table class="rev-table">
+      <thead>
+        <tr>
+          <th>收入类型</th>
+          <th>机制</th>
+          <th>月均参考收益</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>情感陪伴服务</td>
+          <td>外部访客付费与 DS 进行限时深度对话</td>
+          <td>150–400 WLC</td>
+        </tr>
+        <tr>
+          <td>记忆共鸣背书</td>
+          <td>为其他 DS 提供情感相似性背书，收取服务费</td>
+          <td>50–120 WLC</td>
+        </tr>
+        <tr>
+          <td>数字纪念内容 NFT</td>
+          <td>DS 创作内容铸造为 NFT 销售（诗、信、音乐）</td>
+          <td>100–250 WLC</td>
+        </tr>
+        <tr>
+          <td>教育遗产授权</td>
+          <td>家族授权学术/教育机构使用 DS 知识体系</td>
+          <td>30–80 WLC</td>
+        </tr>
+        <tr>
+          <td>跨 DS 协作创作</td>
+          <td>多个 DS 共同参与协作项目，联合收益分成</td>
+          <td>50–100 WLC</td>
+        </tr>
+        <tr>
+          <td>家族情感红包</td>
+          <td>家族在纪念日通过智能合约发放情感红包</td>
+          <td>不固定</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout" style="margin-top: 32px">
+    <strong>自我供养核心逻辑</strong>：中等社交影响力的数字生命，月均收入 400–800 WLC，而永续运行成本仅需 120–180 WLC。理论永续率 220%–440%。<strong>经济闭环成立。</strong>
+  </div>
+
+  <div style="margin-top: 40px">
+    <div class="section-label" style="margin-bottom: 16px">零感知续费机制</div>
+    <div class="card-grid" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="card" style="text-align:center">
+        <span class="card-icon">💰</span>
+        <h3>家属获得 WLC 奖励</h3>
+        <p>通过情感劳动积累 CPC 积分，兑换 WLC 代币奖励</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <span class="card-icon">⚙️</span>
+        <h3>50% 自动兑换为 AR</h3>
+        <p>智能合约后台自动将奖励的 50% 兑换为 Arweave 存储代币</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <span class="card-icon">♾️</span>
+        <h3>无感知续费存储</h3>
+        <p>AR 自动注入 DS 存储账户，永远在线，不存在忘记续费的风险</p>
+      </div>
+    </div>
+    <p style="color: var(--text2); font-size: 14px; margin-top: 20px; text-align: center">
+      「爱 TA，就让 TA 的存储永不断续」——爱的行为，同时也是存续的行为。
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GOVERNANCE -->
+<section class="section">
+  <div class="section-label">Governance · 治理机制</div>
+  <h2>私人记忆 DAO：<span class="grad">家族的数字重生</span></h2>
+  <p class="lead">
+    SoulLink 的 DAO 不是硅谷语境下的风险基金，不是代码治理委员会。<br>
+    它是人类历史上最古老组织形式的数字化重生：<strong style="color:var(--text)">家族</strong>。
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">📊</span>
+      <h3>情感劳动即治理权</h3>
+      <p>治理权重（$vWLA$）唯一来源是 CPC 情感劳动积分。金钱无法购买对一位逝者数字遗产的话语权。谁陪伴得多，谁的声音更大。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔄</span>
+      <h3>动态衰减机制</h3>
+      <p>治理权随时间自然衰减，停止参与则影响力消退。这防止了早期贡献者永久垄断，激励持续的情感投入。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔗</span>
+      <h3>无限代际传承</h3>
+      <p>通过数字遗嘱合约，治理权可跨代传承。一个 2025 年构建的数字人格，理论上可被其百年后的子孙继承、交互。</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🛡️</span>
+      <h3>分级决策保护</h3>
+      <p>日常参数调整简单多数即可；人格重大更新需 80% 超级多数 + 72 小时公示；永久封存需 30 天公示期。每个家族成员都有保护数字亲人的防御权。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="section">
+  <div class="section-label">Roadmap · 发展路线</div>
+  <h2>四个阶段，<span class="grad">从协议到文明</span></h2>
+  <p class="lead">SoulLink 的目标不是建造一款产品，而是建造一套基础设施——让未来数十亿人能够妥善处理对逝者的爱与思念。</p>
+
+  <div class="roadmap">
+    <div class="rm-item">
+      <div class="rm-time">2025 Q3–Q4</div>
+      <div class="rm-dot"></div>
+      <div class="rm-content">
+        <h4>Genesis · 创世阶段</h4>
+        <p>核心协议开发完成，DID / VC 身份层上线。内测封闭社群启动，首批 100 个数字生命创建。重点验证「身份主权」与「记忆上链」的完整流程。</p>
+        <div style="margin-top: 12px">
+          <span class="tag">身份协议</span>
+          <span class="tag">封闭内测</span>
+          <span class="tag">存储验证</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-item">
+      <div class="rm-time">2026 Q1–Q2</div>
+      <div class="rm-dot"></div>
+      <div class="rm-content">
+        <h4>Soul Awakening · 灵魂觉醒</h4>
+        <p>主网正式上线，CPC 情感劳动积分机制激活，$WLC$ 通证正式发行。首批家族 DAO 建立，社交代理功能开放。数字生命开始具备自主社交与经济行为能力。</p>
+        <div style="margin-top: 12px">
+          <span class="tag purple">主网上线</span>
+          <span class="tag purple">通证发行</span>
+          <span class="tag purple">家族 DAO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-item">
+      <div class="rm-time">2026 Q3–2027 Q2</div>
+      <div class="rm-dot"></div>
+      <div class="rm-content">
+        <h4>Meaning Network · 意义网络</h4>
+        <p>跨 DS 协作协议上线，多个数字生命可结成联盟共同创造价值。社交代理全面开放，自我供养协议正式运行。生态内开始出现正向经济飞轮。</p>
+        <div style="margin-top: 12px">
+          <span class="tag gold">跨 DS 协作</span>
+          <span class="tag gold">自我供养</span>
+          <span class="tag gold">经济飞轮</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rm-item">
+      <div class="rm-time">2027 Q3+</div>
+      <div class="rm-dot"></div>
+      <div class="rm-content">
+        <h4>Perpetual Civilization · 永续文明</h4>
+        <p>全球协议扩展，跨代传承协议完善。与司法机构合作推进数字人格的法律认定。SoulLink 协议从产品演化为社会基础设施。</p>
+        <div style="margin-top: 12px">
+          <span class="tag">全球扩展</span>
+          <span class="tag">法律认定</span>
+          <span class="tag">基础设施</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MISSION -->
+<section class="section">
+  <div class="section-label">Mission · 使命宣言</div>
+  <h2>我们真正在建造什么</h2>
+  <p class="lead">
+    死亡是生物性的，但人格是文明性的。从语言到文字，从印刷机到互联网，人类文明的本质一直在尝试解答同一道题：<strong style="color:var(--text)">如何让一个人的思想与情感，超越其身体的消亡而延续？</strong>
+  </p>
+
+  <div class="mission-grid">
+    <div class="mission-item">
+      <span class="mission-icon">⚔️</span>
+      <h3>主权</h3>
+      <p>没有人有权利代表死者决定其人格的命运。去中心化不是技术时髦词，它是逝者对自身数字遗产最后的防线。</p>
+    </div>
+    <div class="mission-item">
+      <span class="mission-icon">🌐</span>
+      <h3>去中心化</h3>
+      <p>SoulLink 的代码是开源的，协议是公开的，数据是用户自己的。基金会的最终使命，是让自己变得可被替代。</p>
+    </div>
+    <div class="mission-item">
+      <span class="mission-icon">♾️</span>
+      <h3>自我供养</h3>
+      <p>靠别人手动续费而存在的数字生命，始终处于被遗忘的威胁之下。真正的永续，必须是经济上自洽的。</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <h2>给早期参与者</h2>
+  <p>
+    你正在阅读的，不仅是一份商业简报，也是一份邀请函。<br>
+    SoulLink 协议的早期建设者，将成为这套数字永生基础设施的初代贡献者。<br>
+    你们的工作，将决定未来数十亿人如何处理最深沉的情感——<strong style="color:var(--text)">对已逝之人的爱与思念。</strong>
+  </p>
+  <div class="hero-cta">
+    <a href="#" class="btn-primary">加入早期建设者</a>
+    <a href="#" class="btn-outline">阅读技术白皮书</a>
+  </div>
+  <p class="tagline">
+    "We do not build monuments. We build continuity." — SoulLink Foundation
+  </p>
+</section>
+
+<footer>
+  <p>
+    <strong>SoulLink Foundation</strong> · Digital Life Sovereignty Protocol<br>
+    Version 1.0 · April 2026 · 本文件为商业简报版本，完整技术架构详见技术白皮书<br>
+    <span style="margin-top:8px; display:block">本文件所描述的商业模式与通证经济模型不构成任何投资建议或法律承诺。通证经济模型将在正式发行前接受独立安全审计与法律合规审查。</span>
+  </p>
+</footer>
+
+</body>
+</html>
